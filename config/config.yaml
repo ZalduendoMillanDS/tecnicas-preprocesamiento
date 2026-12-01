@@ -1,0 +1,63 @@
+# Decisiones metodológicas del proyecto, todas a la vista.
+# Los cuadernos y los scripts leen este archivo; cambiar un valor aquí cambia el análisis.
+
+datos:
+  archivo: data/raw/Most_Streamed_Spotify_Songs_2024.csv
+  codificacion: latin-1
+  sha256: 315901b55195440eb764845cd7dde3d6ac91ae3e15136276c32ba6dd859af9a2
+  objetivo: Spotify Streams
+  # Columnas eliminadas por no entender qué miden (Kaggle no documenta cómo se calculan)
+  columnas_descartadas_inicio: [All Time Rank, Track Score]
+  # Identificadores sin valor predictivo
+  columnas_identificadores: [ISRC, Track, Album Name]
+  # Columna sin ningún valor (100 % nulos)
+  columnas_vacias: [TIDAL Popularity]
+  # Columna con la mayoría de valores nulos (se elimina en lugar de imputarla)
+  columnas_muy_incompletas: [Soundcloud Streams]
+  categoricas: [Artist, Explicit Track]
+
+particion:
+  test_size: 0.20
+  random_state: 42
+
+validacion:
+  # Validación cruzada usada en TODAS las decisiones del protocolo sin fugas
+  n_splits: 10
+  n_repeats: 3
+  random_state: 1
+
+semillas:
+  random_forest: 42
+  informacion_mutua: 0
+  imputador_iterativo: 0
+  quantile_transformer: 1
+  arbol_rfe: 1
+
+# Alternativas de cada etapa: las mismas que en el trabajo original
+etapas:
+  imputacion:
+    simple: [mean, median, most_frequent, constant]
+    iterativa_orden: [ascending, descending, roman, arabic, random]
+    iterativa_iteraciones: [1, 2, 3, 4, 5]
+    iterativa_estrategia_inicial: constant
+    knn_vecinos: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
+  lof:
+    n_neighbors: 20
+    contamination: 0.05
+  seleccion:
+    k_filtros: [18, 15, 12, 10]
+    k_union: [10, 12, 15]
+    rfe_n: [8, 11, 14, 17]
+    rfe_arbol_max_depth: 5
+  transformaciones:
+    quantile_n_quantiles: 100
+  discretizacion:
+    n_bins: 10
+  polinomios_grados: [2, 3, 4]
+  pca_componentes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Regla de decisión (la del trabajo): en cada etapa se adopta la alternativa con menor MAE medio
+# de validación cruzada. Si la diferencia con no aplicar nada es inferior a esta tolerancia
+# relativa, la técnica se considera "sin efecto".
+decision:
+  tolerancia_sin_efecto: 0.0001   # 0,01 %

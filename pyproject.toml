@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prepro-spotify"
+version = "1.0.0"
+description = "Técnicas de preprocesamiento evaluadas sin fuga de información (Most Streamed Spotify Songs 2024)"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["lento: pruebas que tardan más de un minuto"]

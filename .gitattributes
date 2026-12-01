@@ -1,0 +1,9 @@
+# Saltos de línea normalizados a LF en el repositorio
+* text=auto eol=lf
+
+# El CSV original se guarda byte a byte (usa CRLF y latin-1): así su huella SHA-256 no cambia
+*.csv -text
+
+*.png binary
+*.sh text eol=lf
+*.ipynb text eol=lf

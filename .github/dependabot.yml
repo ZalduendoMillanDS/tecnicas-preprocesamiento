@@ -1,0 +1,8 @@
+# Mantiene al día las acciones de GitHub Actions. Las librerías de Python están fijadas a propósito
+# (requirements.txt) para que los resultados sean reproducibles, por eso no se actualizan solas.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

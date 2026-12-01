@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Caché de la validación cruzada (se regenera sola)
+.cache/
+
+# Archivos que pueden contener metadatos personales (autor, usuario, rutas)
+*.xlsx
+*.xls
+*.xlsm
+*.docx
+*.doc
+*.pptx
+*.pdf
+
+# Secretos y claves
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.patrones_privados
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

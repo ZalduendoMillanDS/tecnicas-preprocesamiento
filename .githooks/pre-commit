@@ -1,0 +1,3 @@
+#!/bin/sh
+# Antes de cada commit, revisa los archivos preparados (activar con: git config core.hooksPath .githooks)
+sh scripts/comprobar_seguridad.sh --staged
